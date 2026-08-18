@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For My Big Sis 💗</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Georgia, "Times New Roman", serif;
+    background:
+        radial-gradient(circle at 15% 15%, #ffd4e7, transparent 28%),
+        radial-gradient(circle at 85% 85%, #dfc7ff, transparent 30%),
+        linear-gradient(135deg, #fff5fa, #f5ecff);
+
+    color: #54294f;
+    overflow-x: hidden;
+}
+
+/* =========================
+   FLOATING HEARTS
+========================= */
+
+.float {
+    position: fixed;
+    bottom: -40px;
+    z-index: 1;
+    pointer-events: none;
+    animation: floatUp linear infinite;
+    opacity: 0;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: .8;
+    }
+
+    100% {
+        transform: translateY(-115vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* =========================
+   START SCREEN
+========================= */
+
+.start-screen {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(135deg, #ffb7d4, #c9a5ff);
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    transition: 1s ease;
+}
+
+.start-box {
+    padding: 35px;
+    color: white;
+}
+
+.envelope {
+    font-size: 90px;
+    animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+    50% {
+        transform: translateY(-15px) rotate(3deg);
+    }
+}
+
+.start-box h1 {
+    margin-top: 15px;
+    font-size: 35px;
+}
+
+.start-box p {
+    margin: 12px 0 25px;
+    font-family: Arial, sans-serif;
+}
+
+.open-btn {
+    border: none;
+    background: white;
+    color: #bd4d8b;
+    padding: 16px 30px;
+    border-radius: 40px;
+    font-weight: bold;
+    font-size: 16px;
+    box-shadow: 0 10px 30px rgba(100,40,100,.2);
+    cursor: pointer;
+    transition: .3s;
+}
+
+.open-btn:hover {
+    transform: scale(1.08);
+}
+
+/* =========================
+   MAIN
+========================= */
+
+.page {
+    position: relative;
+    z-index: 2;
+    width: 92%;
+    max-width: 720px;
+    margin: 35px auto;
+}
+
+.letter {
+    background: rgba(255,255,255,.93);
+    border-radius: 30px;
+    padding: 32px 25px 45px;
+    box-shadow: 0 20px 60px rgba(100,50,120,.2);
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.header {
+    text-align: center;
+}
+
+.mini {
+    font-family: Arial, sans-serif;
+    color: #b65b98;
+    letter-spacing: 3px;
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+h1 {
+    margin-top: 10px;
+    font-size: clamp(34px, 8vw, 55px);
+    line-height: 1.1;
+    color: #c74382;
+}
+
+.subtitle {
+    margin-top: 12px;
+    color: #98718f;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+
+/* =========================
+   VIDEO
+========================= */
+
+.video-wrapper {
+    margin: 30px auto;
+    padding: 6px;
+    border-radius: 25px;
+    background: linear-gradient(135deg, #ff70ad, #a66cf0, #ffb4d7);
+    box-shadow: 0 15px 40px rgba(140,70,150,.25);
+}
+
+video {
+    display: block;
+    width: 100%;
+    max-height: 450px;
+    border-radius: 19px;
+    background: #211522;
+}
+
+/* =========================
+   LETTER
+========================= */
+
+.greeting {
+    font-size: 25px;
+    color: #7c3c70;
+    margin: 25px 0 18px;
+}
+
+p {
+    font-size: 17px;
+    line-height: 1.9;
+    margin-bottom: 18px;
+}
+
+.highlight {
+    color: #c74382;
+    font-weight: bold;
+}
+
+.divider {
+    text-align: center;
+    color: #d477ad;
+    margin: 30px 0;
+    font-size: 22px;
+    letter-spacing: 8px;
+}
+
+/* =========================
+   INTERACTIVE CARDS
+========================= */
+
+.interactive {
+    margin-top: 35px;
+}
+
+.interactive-title {
+    text-align: center;
+    color: #a24b88;
+    margin-bottom: 18px;
+}
+
+.action {
+    margin-bottom: 14px;
+}
+
+.action button {
+    width: 100%;
+    border: none;
+    padding: 17px;
+    border-radius: 18px;
+    background: linear-gradient(100deg, #e85c9d, #a66be9);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(140,70,150,.18);
+    transition: .3s;
+}
+
+.action button:hover {
+    transform: translateY(-3px);
+}
+
+.action button:active {
+    transform: scale(.97);
+}
+
+.hidden-message {
+    display: none;
+    background: #fff2f8;
+    border-left: 4px solid #df70a8;
+    border-radius: 15px;
+    padding: 18px;
+    margin-top: 10px;
+    animation: reveal .5s ease;
+}
+
+.hidden-message.show {
+    display: block;
+}
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================
+   FINAL MESSAGE
+========================= */
+
+.final {
+    text-align: center;
+    margin-top: 40px;
+    padding-top: 30px;
+    border-top: 1px solid #efd6e5;
+}
+
+.big-heart {
+    font-size: 45px;
+    animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+.signature {
+    font-family: "Brush Script MT", cursive;
+    font-size: 28px;
+    color: #b04b8a;
+}
+
+/* =========================
+   LITTLE MOMENTS
+========================= */
+
+.business {
+    margin-top: 45px;
+    padding: 22px 15px;
+    text-align: center;
+    border-radius: 20px;
+    background: linear-gradient(
+        135deg,
+        rgba(255,220,238,.8),
+        rgba(231,215,255,.8)
+    );
+}
+
+.business-title {
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    font-size: 16px;
+    color: #833c75;
+}
+
+.business-text {
+    margin-top: 7px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.business a {
+    display: inline-block;
+    margin-top: 12px;
+    text-decoration: none;
+    color: white;
+    background: #c95191;
+    padding: 10px 18px;
+    border-radius: 25px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* =========================
+   CONFETTI
+========================= */
+
+.confetti {
+    position: fixed;
+    top: -30px;
+    z-index: 200;
+    pointer-events: none;
+    animation: fall 4s linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+
+<!-- FLOATING DECORATIONS -->
+
+<div class="float" style="left:5%;animation-duration:8s;">💗</div>
+<div class="float" style="left:15%;animation-duration:10s;">🌸</div>
+<div class="float" style="left:28%;animation-duration:7s;">✨</div>
+<div class="float" style="left:42%;animation-duration:9s;">💕</div>
+<div class="float" style="left:58%;animation-duration:11s;">🌷</div>
+<div class="float" style="left:72%;animation-duration:8s;">💖</div>
+<div class="float" style="left:88%;animation-duration:10s;">✨</div>
+
+
+<!-- OPENING SCREEN -->
+
+<div class="start-screen" id="startScreen">
+
+    <div class="start-box">
+
+        <div class="envelope">💌</div>
+
+        <h1>A Little Birthday Letter</h1>
+
+        <p>
+            Someone special made something for you 💗
+        </p>
+
+        <button class="open-btn" onclick="openLetter()">
+            Open Your Letter 💕
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- MAIN PAGE -->
+
+<div class="page">
+
+<section class="letter">
+
+
+    <!-- HEADER -->
+
+    <div class="header">
+
+        <div class="mini">
+            A special message
+        </div>
+
+        <h1>
+            Happy Birthday,<br>
+            Big Sis! 🎂💗
+        </h1>
+
+        <div class="subtitle">
+            A little letter from your little sister 💌
+        </div>
+
+    </div>
+
+
+    <!-- VIDEO -->
+
+    <div class="video-wrapper">
+
+        <video controls playsinline>
+
+            <source
+                src="birthday-video.mp4"
+                type="video/mp4">
+
+            Your browser does not support this video.
+
+        </video>
+
+    </div>
+
+
+    <!-- LETTER -->
+
+    <div class="letter-content">
+
+        <div class="greeting">
+            Dear Big Sis, 💗
+        </div>
+
+        <p>
+            Happy birthday to one of the most amazing people
+            I could ever ask to have in my life. 🥹💕
+        </p>
+
+        <p>
+            I honestly don't say it enough, but I want you to
+            know how much you mean to me.
+        </p>
+
+        <p>
+            You're not just my big sister. You're someone I can
+            look up to, someone I can learn from, someone who
+            cares about me and someone who has always felt like
+            <span class="highlight">a second mother to me.</span>
+        </p>
+
+        <p>
+            Seeing you grow, go through university and chase
+            your dreams makes me really proud of you. 🎓✨
+        </p>
+
+        <div class="divider">
+            ✦ 💗 ✦
+        </div>
+
+        <p>
+            I hope this new year of your life brings you
+            happiness, peace, success and countless beautiful
+            memories.
+        </p>
+
+        <p>
+            I hope every difficult moment makes you stronger,
+            every good moment gives you something to smile
+            about, and every dream you're working towards gets
+            closer to becoming reality. 🌷
+        </p>
+
+        <p>
+            No matter how busy university gets or where life
+            takes you, never forget that you have people who
+            love you and are always cheering for you.
+        </p>
+
+        <p>
+            And I'll always be one of them. ❤️
+        </p>
+
+        <p>
+            So today, please forget the stress for a while.
+            Enjoy your birthday. Laugh. Eat cake. 🎂😂
+            Take pictures. Make memories.
+        </p>
+
+        <p>
+            Because today is about celebrating
+            <span class="highlight">YOU.</span> 💗
+        </p>
+
+        <p>
+            Happy birthday once again, Big Sis.
+            I hope this is the beginning of one of your
+            best chapters yet. ✨
+        </p>
+
+    </div>
+
+
+    <!-- INTERACTIVE SECTION -->
+
+    <div class="interactive">
+
+        <h2 class="interactive-title">
+            💌 A Few Little Extras
+        </h2>
+
+
+        <div class="action">
+
+            <button onclick="toggleMessage('message1')">
+                💗 Tap for a little reminder
+            </button>
+
+            <div id="message1" class="hidden-message">
+
+                <p>
+                    You're doing better than you think.
+                    Keep going, keep growing and keep believing
+                    in yourself. 🌸
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="action">
+
+            <button onclick="toggleMessage('message2')">
+                🌷 Tap for something special
+            </button>
+
+            <div id="message2" class="hidden-message">
+
+                <p>
+                    No matter how old you become, you'll always
+                    be someone's little sister and someone's
+                    big inspiration. 💕
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="action">
+
+            <button onclick="toggleMessage('message3')">
+                ✨ One last thing...
+            </button>
+
+            <div id="message3" class="hidden-message">
+
+                <p>
+                    Thank you for being you.
+                    Thank you for caring.
+                    Thank you for being someone worth looking up to.
+                    ❤️
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="action">
+
+            <button onclick="celebrate()">
+                🎉 TAP FOR THE BIG SURPRISE 🎉
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- END -->
+
+    <div class="final">
+
+        <div class="big-heart">
+            💗
+        </div>
+
+        <p>
+            Happy Birthday, Big Sis! 🎂
+        </p>
+
+        <p>
+            Keep shining. Keep smiling. Keep being amazing. ✨
+        </p>
+
+        <div class="signature">
+            With lots and lots of love 💕
+        </div>
+
+    </div>
+
+
+    <!-- LITTLE MOMENTS PROMO -->
+
+    <div class="business">
+
+        <div class="business-title">
+            Made with ❤️ by Little Moments
+        </div>
+
+        <div class="business-text">
+            Want a beautiful surprise like this for someone special?
+            <br>
+            DM to get yours now 💌
+        </div>
+
+        <a href="tel:08038344770">
+            📞 08038344770
+        </a>
+
+    </div>
+
+
+</section>
+
+</div>
+
+
+<script>
+
+/* =========================
+   OPEN LETTER
+========================= */
+
+function openLetter() {
+
+    const screen = document.getElementById("startScreen");
+
+    screen.style.opacity = "0";
+
+    setTimeout(() => {
+
+        screen.style.display = "none";
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+    }, 1000);
+
+}
+
+
+/* =========================
+   OPEN/CLOSE MESSAGES
+========================= */
+
+function toggleMessage(id) {
+
+    const message = document.getElementById(id);
+
+    message.classList.toggle("show");
+
+}
+
+
+/* =========================
+   BIRTHDAY CONFETTI
+========================= */
+
+function celebrate() {
+
+    const emojis = [
+        "💗",
+        "💕",
+        "💖",
+        "✨",
+        "🌸",
+        "🌷",
+        "🎉",
+        "🎀",
+        "🥳"
+    ];
+
+    for (let i = 0; i < 100; i++) {
+
+        const piece = document.createElement("div");
+
+        piece.className = "confetti";
+
+        piece.textContent =
+            emojis[
+                Math.floor(
+                    Math.random() * emojis.length
+                )
+            ];
+
+        piece.style.left =
+            Math.random() * 100 + "vw";
+
+        piece.style.fontSize =
+            (12 + Math.random() * 20) + "px";
+
+        piece.style.animationDuration =
+            (2 + Math.random() * 3) + "s";
+
+        document.body.appendChild(piece);
+
+        setTimeout(() => {
+            piece.remove();
+        }, 5000);
+
+    }
+
+}
+
+
+/* =========================
+   MAKE FLOATING HEARTS RANDOM
+========================= */
+
+setInterval(() => {
+
+    const heart = document.createElement("div");
+
+    heart.className = "float";
+
+    heart.textContent =
+        ["💗","💕","💖","✨","🌸"][
+            Math.floor(Math.random() * 5)
+        ];
+
+    heart.style.left =
+        Math.random() * 100 + "vw";
+
+    heart.style.fontSize =
+        (15 + Math.random() * 18) + "px";
+
+    heart.style.animationDuration =
+        (6 + Math.random() * 6) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 13000);
+
+}, 1800);
+
+</script>
+
+</body>
+</html>
